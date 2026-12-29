@@ -1,0 +1,3 @@
+#!/bin/zsh
+# Terminal-friendly alias for the Finder launcher.
+exec "${0:A:h}/Launch Spotlite Lab.command" "$@"

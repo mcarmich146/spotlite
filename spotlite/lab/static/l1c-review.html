@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__SCRIPT_DIGEST__'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>__REVIEW_TITLE__ · Spotlite imagery review</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1718;--panel:#132425;--line:#2c4140;--ink:#e4eeea;--muted:#a1b9b3;--mint:#9ce8c1;--accent:#6bdbac;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p,dl,dd{margin:0}
+body{display:grid;grid-template-rows:auto auto minmax(0,1fr);height:100vh;height:100dvh;min-height:650px;font-variant-numeric:tabular-nums}
+header,.heading,.toolbar,footer,.row,.legend,.seg{display:flex;align-items:center;gap:10px}
+header,.heading,.toolbar,footer,.row{justify-content:space-between}
+header{padding:13px 3vw;background:#101f21;border-bottom:1px solid var(--line)}
+.brand{font-size:23px;letter-spacing:-1px;font-weight:760;display:flex;align-items:center;gap:10px}
+.brand i{width:23px;aspect-ratio:1;border:2px solid var(--mint);border-radius:4px;transform:rotate(-9deg);background:linear-gradient(90deg,transparent 45%,var(--mint) 45% 54%,transparent 54%),linear-gradient(transparent 45%,var(--mint) 45% 54%,transparent 54%)}
+.brand b{color:var(--mint)}
+.eyebrow,.tag{font-size:10px;letter-spacing:1.3px;font-weight:650;text-transform:uppercase;color:var(--muted)}
+.tag{color:var(--mint);border:1px solid #33564e;border-radius:20px;padding:6px 12px;letter-spacing:.8px}
+.heading{padding:19px 3vw;flex-wrap:wrap}
+h1{font-size:clamp(23px,2.2vw,32px);letter-spacing:-.85px;line-height:1.25}
+p,footer{font-size:12px;color:var(--muted)}
+.heading p{margin-top:4px}
+button,select{font:inherit;font-size:12px;font-weight:600;background:#193030;color:var(--ink);padding:8px 12px;border:1px solid #37514f;border-radius:7px;cursor:pointer}
+button:hover,select:hover{border-color:var(--mint)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+.seg{gap:3px;border:1px solid var(--line);background:#0a1516;border-radius:10px;padding:4px}
+.seg button{background:transparent;color:var(--muted);border:0;padding:9px 17px}
+.seg button[aria-pressed=true],#blink[aria-pressed=true]{background:var(--mint);color:#122826}
+main{display:grid;grid-template-columns:minmax(0,1fr) 305px;gap:16px;min-height:0;padding:0 3vw 3vh}
+.viewer,aside{min-height:0;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden}
+.viewer{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.toolbar,footer{padding:11px 15px;flex-wrap:wrap;min-height:46px}
+.toolbar{border-bottom:1px solid var(--line);min-height:58px}
+.toolbar strong{font-size:13px}
+.toolbar .row{gap:7px;flex-wrap:wrap}
+#stage{display:grid;place-items:center;min-height:0;background:#071011;overflow:hidden;position:relative}
+#frame{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);overflow:hidden;isolation:isolate;user-select:none;touch-action:none}
+#frame img,#lines,#clip{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#frame img{object-fit:fill}
+#clip{clip-path:inset(0 50% 0 0)}
+#bar{position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#fff;box-shadow:0 0 4px #0009}
+#bar:after{content:"‹  ›";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:33px;height:33px;background:#f4fff9;color:#15312d;border-radius:50%;font-weight:800;font-size:17px;box-shadow:0 1px 7px #0008}
+#split{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+#frame:focus-within{outline:2px solid var(--mint);outline-offset:-2px}
+.label{position:absolute;top:13px;padding:5px 9px;border-radius:6px;background:#071918df;color:white;font:600 11px/1.4 -apple-system,sans-serif;pointer-events:none}
+#left{left:13px}#right{right:13px}
+footer{border-top:1px solid var(--line);font-size:11px}
+.legend{gap:14px;flex-wrap:wrap}
+.legend span:before{content:"";display:inline-block;width:9px;height:9px;border:2px solid var(--tone);border-radius:2px;margin-right:6px;vertical-align:-2px}
+aside{overflow:auto}
+section{padding:18px;border-bottom:1px solid var(--line)}
+section:last-child{border:0}
+h2{font-size:14px;font-weight:630;letter-spacing:-.2px}
+#dates{display:grid;gap:7px;margin:13px 0 10px}
+#dates button{display:flex;align-items:center;text-align:left;gap:11px;padding:7px;background:#0e1e1f;border-color:var(--line)}
+#dates button[aria-pressed=true]{border-color:var(--tone);background:#1a3431}
+#dates img{width:59px;height:44px;object-fit:cover;border-radius:4px}
+#dates small{display:block;color:var(--muted);margin-top:3px;font-size:11px;font-weight:400}
+#dates b{margin-left:auto;margin-right:6px;color:var(--tone)}
+#qa,#run{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:15px;font-size:12px}
+dt{color:var(--muted)}dd{font-weight:600;text-align:right}
+#qa dd:first-of-type{color:var(--mint)}
+#more{margin-top:14px;line-height:1.6}
+#cuts{accent-color:var(--accent);vertical-align:middle}
+label{font-size:12px;cursor:pointer}
+@media(max-width:870px){
+body{height:auto;min-height:100dvh}main{grid-template-columns:1fr;padding-bottom:25px}.viewer{min-height:65vh}
+aside{display:grid;grid-template-columns:1fr 1fr}section{border-bottom:0}section:first-child{border-right:1px solid var(--line)}
+}
+@media(max-width:580px){.heading{padding-block:14px}.seg{width:100%}.seg button{flex:1}main{gap:10px}.viewer{min-height:62vh}
+aside{display:block}section:first-child{border-right:0;border-bottom:1px solid var(--line)}.toolbar{padding:10px}.tag{font-size:9px}footer{gap:4px}.label{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><i aria-hidden="true"></i><span>spotlite<b>.</b></span></div><span class="tag">Private · offline review</span></header>
+<div class="heading"><div><h1>__REVIEW_TITLE__</h1><p>Three Quickview-visual L1B windows · Registration and mosaic rehearsal</p></div>
+<div class="seg" role="group" aria-label="Review mode"><button id="register" aria-pressed="true">Registration</button><button id="mosaic" aria-pressed="false">Mosaic</button></div></div>
+<main>
+<div class="viewer">
+  <div class="toolbar">
+    <strong id="title"></strong>
+    <div class="row" id="controls">
+      <select id="pair" aria-label="Compare images"><option value="direct">Before / after</option><option value="reference">Reference / after</option><option value="original">Reference / before</option></select>
+      <button id="blink" aria-pressed="false">Blink</button>
+    </div>
+    <label id="overlay" hidden><input id="cuts" type="checkbox" checked> Show cutlines</label>
+  </div>
+  <div id="stage">
+    <div id="frame">
+      <img id="base" alt="Selected capture or output mosaic">
+      <div id="clip"><img id="top" alt="Comparison image"></div>
+      <svg id="lines" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-label="Source inclusion polygons" hidden></svg>
+      <span class="label" id="left"></span><span class="label" id="right"></span>
+      <div id="bar"></div>
+      <input type="range" min="0" max="100" step="0.5" value="50" id="split" aria-label="Image comparison divider">
+    </div>
+  </div>
+  <footer><span id="hint"></span><div class="legend" id="legend"></div></footer>
+</div>
+<aside>
+  <section><div class="row"><h2>Capture dates</h2><span class="eyebrow">UTC</span></div><div id="dates"></div>
+  <p>Each outer date is matched directly to the middle capture.</p></section>
+  <section><div class="row"><h2 id="summary"></h2><span class="eyebrow" id="method"></span></div>
+  <dl id="qa"></dl><dl id="run"></dl><p id="more"></p></section>
+</aside>
+</main>
+<script type="application/json" id="data">__REVIEW_DATA__</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const data=JSON.parse(el("data").textContent), frames=data.frames;
+const colors=["#95ebbe","#ffc487","#8ad1ff"], letters=["A","B","C"];
+const date=f=>new Date(f.date+"T12:00:00Z").toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"});
+const pct=x=>(x*100).toFixed(1)+"%";
+const fmt=(x,n=2)=>x==null?"—":x.toFixed(n);
+const pressed=(node,on)=>node.setAttribute("aria-pressed",String(on));
+const label=(id,text)=>{el(id).textContent=text};
+let index=0, mosaic=false, blink=null, showingLeft=true;
+function size(){
+  const stage=el("stage"), scale=Math.min(stage.clientWidth/data.width,stage.clientHeight/data.height);
+  el("frame").style.width=data.width*scale+"px";
+  el("frame").style.height=data.height*scale+"px";
+}
+function row(target,key,value){
+  const dt=document.createElement("dt"),dd=document.createElement("dd");
+  dt.textContent=key;dd.textContent=value;el(target).append(dt,dd);
+}
+frames.forEach((f,i)=>{
+  const b=document.createElement("button"),img=document.createElement("img"),desc=document.createElement("span");
+  const small=document.createElement("small"),badge=document.createElement("b"),legend=document.createElement("span");
+  img.src=f.raw;img.alt="";desc.textContent=date(f);small.textContent=i===1?"Fixed reference":"Registered to B";
+  desc.append(small);badge.textContent=letters[i];legend.textContent=letters[i]+" · "+date(f);
+  for(const node of [b,legend])node.style.setProperty("--tone",colors[i]);
+  b.append(img,desc,badge);b.onclick=()=>{index=i;mosaic=false;draw()};el("dates").append(b);el("legend").append(legend);
+  if(f.line.length){
+    const polygon=document.createElementNS("http://www.w3.org/2000/svg","polygon");
+    polygon.setAttribute("points",f.line.map(p=>p.map(v=>v*1000).join(",")).join(" "));
+    polygon.setAttribute("fill",colors[i]);polygon.setAttribute("fill-opacity",".05");
+    polygon.setAttribute("stroke",colors[i]);polygon.setAttribute("stroke-width","2.2");
+    polygon.setAttribute("vector-effect","non-scaling-stroke");el("lines").append(polygon);
+  }
+});
+function split(){
+  const value=blink?(showingLeft?100:0):Number(el("split").value);
+  el("clip").style.clipPath="inset(0 "+(100-value)+"% 0 0)";
+  el("bar").style.left=value+"%";
+  el("left").hidden=value<18;el("right").hidden=value>82;
+}
+function stop(){
+  clearInterval(blink);blink=null;showingLeft=true;pressed(el("blink"),false);label("blink","Blink");
+}
+function cutlines(){
+  el("lines").style.display=mosaic&&el("cuts").checked?"block":"none";
+}
+function draw(){
+  stop();
+  const f=frames[index], q=f.qa, compare=!mosaic&&index!==1;
+  const mode=el("pair").value, hasLines=!!el("lines").childElementCount;
+  pressed(el("register"),!mosaic);pressed(el("mosaic"),mosaic);
+  Array.from(el("dates").children).forEach((b,i)=>pressed(b,!mosaic&&index===i));
+  el("controls").hidden=!compare;el("overlay").hidden=!mosaic||!hasLines;
+  el("clip").hidden=el("bar").hidden=el("split").hidden=!compare;
+  el("legend").hidden=!mosaic;
+  el("lines").removeAttribute("hidden");cutlines();
+  el("qa").replaceChildren();el("run").replaceChildren();
+  el("qa").hidden=mosaic||index===1;el("run").hidden=!mosaic;
+  label("title",mosaic?"Three-date composite":letters[index]+" · "+date(f));
+  if(compare){
+    el("top").src=mode==="direct"?f.raw:frames[1].raw;
+    el("base").src=mode==="original"?f.raw:f.aligned;
+    label("left",mode==="direct"?"Before":"Reference B");label("right",mode==="original"?"Before":"After");
+    split();
+  }else{
+    el("base").src=mosaic?data.mosaic:f.raw;
+    el("left").hidden=el("right").hidden=true;
+  }
+  if(mosaic){
+    label("summary","Mosaic report");label("method","8-bit RGB");
+    row("run","Dimensions",data.width+" × "+data.height);
+    row("run","Coverage",pct(data.coverage));row("run","Overlap",pct(data.overlap));
+    row("run","Composite",{seam:"Automatic seam",first:"First valid",median:"Median"}[data.method]);
+    row("run","Feather",data.feather+" px");row("run","Color balance",data.balance?"On":"Off");
+    row("run","Gamma",fmt(data.gamma));
+    label("hint",hasLines?"Outlines show where each source may contribute.":"All three sources use their full footprints.");
+    label("more","Coverage and overlap are fractions of the output grid. The embedded JPEG is a display preview of the RGB GeoTIFF.");
+  }else{
+    label("summary","Registration");label("method",index===1?"Anchor":f.method);
+    if(compare){
+      row("qa","Correlation",fmt(q.before,3)+" → "+fmt(q.after,3));
+      row("qa","Horizontal shift",fmt(q.dx)+" px");row("qa","Vertical shift",fmt(q.dy)+" px");
+      if(q.overlap!=null)row("qa","Valid overlap",pct(q.overlap));
+      if(q.inliers!=null)row("qa","Inlier matches",q.inliers);
+      if(q.rmse_pixels!=null)row("qa","Tie point RMSE",fmt(q.rmse_pixels)+" px");
+    }
+    label("hint",compare?"Drag the divider or blink to compare.":"Fixed reference · Select A or C to compare.");
+    label("more",compare?"Before shows the original capture projected onto B’s grid. After applies the measured correction. Higher correlation indicates closer agreement.":"This capture defines the pixel grid. No registration correction was applied.");
+  }
+  size();
+}
+el("split").oninput=split;el("pair").onchange=draw;el("cuts").onchange=cutlines;
+el("register").onclick=()=>{mosaic=false;draw()};el("mosaic").onclick=()=>{mosaic=true;draw()};
+el("blink").onclick=()=>{
+  if(blink){draw();return}
+  pressed(el("blink"),true);label("blink","Stop blink");
+  el("bar").hidden=el("split").hidden=true;
+  blink=setInterval(()=>{showingLeft=!showingLeft;split()},850);split();
+};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&blink)draw()});
+window.addEventListener("resize",size);draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Spotlite · Imagery Lab</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/l1c.css">
+  <link rel="icon" href="/static/icon.png" type="image/png">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Spotlite Imagery Lab">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span><strong>spotlite<span class="brand-dot">.</span></strong><small>IMAGERY LAB</small></span>
+      </a>
+      <div class="nav-label">Workspaces</div>
+      <nav id="navigation" aria-label="Workspaces">
+        <button data-tab="pad" class="nav-item active"><span class="nav-icon">◫</span>Well-pad timeline</button>
+        <button data-tab="archive" class="nav-item"><span class="nav-icon">⌕</span>Archive explorer</button>
+        <button data-tab="sr" class="nav-item"><span class="nav-icon">◇</span>Super-resolution</button>
+        <button data-tab="registration" class="nav-item"><span class="nav-icon">⊕</span>Register &amp; change</button>
+        <button data-tab="mosaic" title="L1B mosaic" class="nav-item"><span class="nav-icon">▦</span>L1B mosaic</button>
+        <button data-tab="l1c" title="L1C mosaic" class="nav-item"><span class="nav-icon">▥</span>L1C mosaic</button>
+        <button data-tab="animation" class="nav-item"><span class="nav-icon">▶</span>Animate time series</button>
+        <button data-tab="tools" class="nav-item"><span class="nav-icon">▧</span>Imagery tools</button>
+      </nav>
+      <div class="nav-bottom">
+        <button class="import-button" id="import-button"><span>＋</span> Add local GeoTIFF</button>
+        <input id="file-input" type="file" accept=".tif,.tiff,image/tiff" hidden>
+        <div id="sidebar-status" class="sidebar-status"><span class="status-dot"></span> Loading workspace</div>
+        <div class="sidebar-footer">Local processing · private imagery</div>
+      </div>
+    </aside>
+    <div class="main-shell">
+      <header class="topbar">
+        <div class="crumb"><span>Workspace</span><span>/</span><strong id="breadcrumb">Well-pad timeline</strong></div>
+        <div class="topbar-right">
+          <span class="status-pill" id="device-status">Checking compute</span>
+          <span class="status-pill" id="archive-status">Archive configuration</span>
+          <button class="job-chip" id="job-toggle" aria-expanded="false"><span id="job-indicator" class="status-dot"></span><span id="job-count">Jobs</span></button>
+        </div>
+      </header>
+      <div class="job-drawer" id="job-drawer" hidden><div class="drawer-title">Processing jobs<button class="ghost small" id="job-close">Close</button></div><div id="job-list" class="job-list"></div></div>
+      <main id="workspace" tabindex="-1">
+        <div class="loading"><span class="spinner"></span> Loading staged imagery…</div>
+      </main>
+    </div>
+  </div>
+  <div id="toast" role="status" aria-live="polite" class="toast" hidden></div>
+  <script src="/static/l1c.js" defer></script>
+  <script src="/static/pad-registration.js" defer></script>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

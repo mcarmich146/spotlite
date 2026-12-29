@@ -1,9 +1,7 @@
-  # spotlite/__init__.py
+"""Spotlite imagery SDK. Import does not load optional analytics or make network calls."""
+from .config import Settings
+from .api import SatellogicClient, Item
+from .errors import SpotliteError
 
-from .search import Searcher
-from .tile import TileManager
-from .task import TaskingManager
-from .monitor import MonitorAgent
-from .spotlite import Spotlite
-
-__all__ = ["Spotlite", "Searcher", "TileManager", "TaskingManager", "MonitorAgent"]
+__version__ = "1.0.0b1"
+__all__ = ["Settings", "SatellogicClient", "Item", "SpotliteError"]

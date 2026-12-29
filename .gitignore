@@ -1,59 +1,31 @@
-# Copyright (c) 2023 Satellogic USA Inc. All Rights Reserved.
-#
-# This file is part of Spotlite.
-#
-# This file is subject to the terms and conditions defined in the file 'LICENSE',
-# which is part of this source code package.
-
-# Python
-venv/
-config.py
-__pycache__/
-dist/
-build/
-
-# These are are for catching invalid Tiles.
-invalid_outcome_ids/
-
-# These are private to be obtained from Google Developer Console.
-token*
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
 client_secret*
-
-# Logs
-log/
-
-# MAC OSX
+token*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.coverage
+.pytest_cache/
+.mypy_cache/
 .DS_Store
-
-# Obsidian
-.obsidian/
-
-# VS Code
-.vscode/
-
-# Doxygen
-docs/html/
-
-# Input-Output Files
-*.json
-*.geojson
-*.html
-*.HTML
-*.TIFF
+runtime/
+data/
+outputs/
+weights/
+*.pth
+*.pt
+*.tif
 *.tiff
-*.PNG
-*.png
-*.GIF
-*.gif
+*.log
 
-# Exclude Folders
-images/
-maps/
-search_results/
-points_to_monitor/
-
-# Exclude Test Files
-*test*
-
-#Exclude Package .egg-info files
-spotlite.egg-info/
+node_modules/
+*.staging-profile.json

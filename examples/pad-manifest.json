@@ -1,0 +1,4 @@
+[
+  {"path":"outputs/pad-first.tif","captured_at":"2026-01-01T18:00:00Z","gsd":0.7,"sensor":"NewSat","frame_id":"first"},
+  {"path":"outputs/pad-second.tif","captured_at":"2026-02-01T18:00:00Z","gsd":0.7,"sensor":"NewSat","frame_id":"second"}
+]

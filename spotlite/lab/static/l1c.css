@@ -1,0 +1,83 @@
+/* L1C Lab workspace. Keep sizing and interaction rules local to this view. */
+#l1c-root .stack, #l1c-root .layout-main > *, #l1c-root .l1c-pair > * {
+  min-width: 0;
+}
+#l1c-root .stack { grid-template-columns: minmax(0, 1fr); }
+#l1c-root .panel-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+#l1c-root .panel-body > :is(p, .notice, .field, .fact-list, .check-line, .divider) { margin: 0; }
+#l1c-root .panel-body > button:not(.button-full) { justify-self: start; }
+#l1c-root .panel-subtitle { line-height: 1.6; }
+#l1c-root .tabs { flex-wrap: wrap; }
+#l1c-root .tabs button { padding: 8px 13px; font-variant-numeric: tabular-nums; }
+#l1c-root > .l1c-toolbar { margin-bottom: 16px; }
+#l1c-root .job-banner { margin: 0 0 15px; }
+#l1c-root .job-banner button { margin-left: auto; }
+#l1c-root .table .badge-clear { color: var(--accent); }
+#l1c-root .table .badge-cloud, #l1c-cut-status { color: var(--warn); }
+#l1c-root .map-canvas { height: clamp(230px, 25vw, 360px); cursor: default; }
+#l1c-root :is(code, .notice, .job-banner) { overflow-wrap: anywhere; }
+#l1c-root code { font-family: ui-monospace, "SF Mono", monospace; font-size: 11px; }
+#l1c-root .l1c-path { padding: 10px; background: #111e20; color: var(--sub); border-radius: 6px; }
+#l1c-root .l1c-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#l1c-root .l1c-pair .field { margin: 0; }
+#l1c-root .l1c-pair input { font-size: 12px; padding: 8px 6px; }
+#l1c-root .l1c-records { display: grid; gap: 12px; min-width: 0; }
+#l1c-root .l1c-records article {
+  padding: 14px; border: 1px solid var(--border); border-radius: 8px;
+  display: grid; gap: 6px; min-width: 0; background: var(--panel2);
+  font-size: 12px; color: var(--sub); line-height: 1.4; overflow-wrap: anywhere;
+}
+#l1c-root .l1c-records h3 { color: var(--ink); }
+#l1c-root .l1c-toolbar, #l1c-root .l1c-caption {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+}
+#l1c-root .l1c-toolbar .controls { gap: 5px; }
+#l1c-root .l1c-toolbar button[aria-pressed=true] { color: var(--accent); background: #223b34; border-color: #4f806c; }
+#l1c-root .l1c-caption, #l1c-root output {
+  font-size: 11px; font-variant-numeric: tabular-nums; color: var(--sub); overflow-wrap: anywhere;
+}
+#l1c-zoom { min-width: 40px; text-align: center; }
+#l1c-root .l1c-layers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+#l1c-root .l1c-layers button {
+  min-width: 0; padding: 9px 10px; border-radius: 7px; background: var(--panel2);
+  border: 1px solid var(--border); display: flex; align-items: center; gap: 9px; color: var(--sub);
+  font-size: 12px; text-align: left; font-variant-numeric: tabular-nums;
+}
+#l1c-root .l1c-layers button:is([aria-pressed=true], :hover) { color: var(--ink); border-color: var(--layer); }
+#l1c-root .l1c-layers strong { font-size: 16px; color: var(--layer); }
+#l1c-root .l1c-layers button span {
+  display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#l1c-root .l1c-layers small { display: block; font-size: 10px; color: var(--sub); margin-top: 3px; }
+#l1c-root .l1c-mat {
+  border: 1px solid var(--border); border-radius: 8px; background-color: #0b1415;
+  background-image: linear-gradient(45deg,#152123 25%,transparent 25%,transparent 75%,#152123 75%),
+                    linear-gradient(45deg,#152123 25%,transparent 25%,transparent 75%,#152123 75%);
+  background-size: 18px 18px; background-position: 0 0,9px 9px; overflow: hidden;
+}
+#l1c-map { display: block; margin: auto; cursor: crosshair; user-select: none; touch-action: none; }
+#l1c-map.panning { cursor: grab; }
+#l1c-map.panning:active { cursor: grabbing; }
+#l1c-map [data-vertex] { cursor: move; }
+#l1c-map [data-edge] { cursor: copy; }
+#l1c-cut-status { font-size: 12px; }
+#l1c-cut-status:empty { display: none; }
+#l1c-root .l1c-exports { display: grid; gap: 8px; }
+#l1c-root .l1c-exports a:first-child { color: #12261f; background: var(--accent); }
+@media (max-width: 700px) {
+  #l1c-root .tabs { width: 100%; }
+  #l1c-root .tabs button { flex: 1 0 auto; padding-inline: 7px; }
+  #l1c-root .l1c-layers button { padding: 7px 5px; gap: 4px; font-size: 10px; flex-direction: column; }
+  #l1c-root .l1c-layers button span { max-width: 100%; text-align: center; }
+}
+
+/* The collapsed navigation rail has space for the brand mark alone. */
+@media(max-width:900px){.sidebar .brand>span:nth-child(2){display:none}}
+@media(min-width:561px){.sidebar{overflow-y:auto}}
+@media(max-width:560px){.sidebar nav{min-width:0;overflow-x:auto}}
+
+.l1c-thumb {display:block;width:100%;height:208px;object-fit:contain;background:#060c11;border-radius:6px;margin:.4rem 0}
+
+#l1c-root .l1c-review {grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+#l1c-root .l1c-review article {align-content:start}
+#l1c-root .l1c-review a {color:var(--accent)}
