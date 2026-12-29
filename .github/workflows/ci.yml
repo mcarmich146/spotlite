@@ -8,6 +8,7 @@ permissions:
 jobs:
   test:
     strategy:
+      fail-fast: false
       matrix:
         python: ['3.11', '3.12']
     runs-on: ubuntu-latest
@@ -19,13 +20,37 @@ jobs:
         with:
           python-version: ${{ matrix.python }}
       - run: python -m pip install --upgrade "pip>=26.2"
-      - run: python -m pip install -e '.[dev]'
-      - run: python -c 'import importlib.util; assert importlib.util.find_spec("PIL") is None'
-      - run: python -m unittest discover -s tests -v
-      - run: python -m pip check
+      - run: python -m pip install "build>=1.2,<2"
       - run: python -m build
-      - run: python -m pip_audit --strict --skip-editable
-      - run: bandit -r spotlite -ll
+      - name: Install exact built wheel and test dependencies
+        shell: bash
+        run: |
+          wheels=(dist/*.whl)
+          test "${#wheels[@]}" -eq 1
+          test -f "${wheels[0]}"
+          python -m pip install "${wheels[0]}[dev]"
+      - name: Verify wheel import outside source tree
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          python -c 'import spotlite; print(spotlite.__file__)'
+      - run: python -c 'import importlib.util; assert importlib.util.find_spec("PIL") is None'
+      - name: Test installed wheel outside checkout
+        shell: bash
+        run: |
+          test_root="$(mktemp -d)"
+          mkdir "$test_root/tests"
+          cp tests/*.py "$test_root/tests/"
+          cp .env.example "$test_root/.env.example"
+          cd "$test_root"
+          python -m unittest discover -s tests -v
+      - name: Strictly audit installed third-party closure
+        shell: bash
+        run: |
+          wheels=(dist/*.whl)
+          test "${#wheels[@]}" -eq 1
+          python scripts/audit_installed.py "${wheels[0]}" "$RUNNER_TEMP/spotlite-dependencies.txt"
+      - run: python -m bandit -r spotlite scripts/audit_installed.py -ll
   ui:
     runs-on: ubuntu-latest
     steps:
@@ -44,7 +69,34 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install --upgrade "pip>=26.2"
-      - run: python -m pip install -e '.[dev,sr]'
+      - run: python -m pip install "build>=1.2,<2"
+      - run: python -m build
+      - name: Install exact built wheel and test dependencies
+        shell: bash
+        run: |
+          wheels=(dist/*.whl)
+          test "${#wheels[@]}" -eq 1
+          test -f "${wheels[0]}"
+          python -m pip install "${wheels[0]}[dev,sr]"
+      - name: Verify wheel import outside source tree
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP"
+          python -c 'import spotlite; print(spotlite.__file__)'
       - run: python -c 'import importlib.util; assert importlib.util.find_spec("PIL") is None'
-      - run: python -m unittest discover -s tests -v
-      - run: python -m pip_audit --strict --skip-editable
+      - name: Test installed wheel outside checkout
+        shell: bash
+        run: |
+          test_root="$(mktemp -d)"
+          mkdir "$test_root/tests"
+          cp tests/*.py "$test_root/tests/"
+          cp .env.example "$test_root/.env.example"
+          cd "$test_root"
+          python -m unittest discover -s tests -v
+      - name: Strictly audit installed third-party closure
+        shell: bash
+        run: |
+          wheels=(dist/*.whl)
+          test "${#wheels[@]}" -eq 1
+          python scripts/audit_installed.py "${wheels[0]}" "$RUNNER_TEMP/spotlite-dependencies.txt"
+      - run: python -m bandit -r spotlite scripts/audit_installed.py -ll
